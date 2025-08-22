@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redgate v0.1 — Roleplay Server</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0f1a;
+      --fg:#e8f0ff;
+      --muted:#b4c0d9;
+      --accent:#38bdf8; /* cyan */
+      --accent-2:#60a5fa; /* blue */
+      --glass:rgba(255,255,255,.08);
+      --glass-stroke:rgba(255, 0, 0, 0.062);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--fg); background:var(--bg);
+      overflow-x:hidden;
+    }
+    /* ==== Header / Navbar ==== */
+    .nav{
+      position:fixed; inset:16px 16px auto 16px; height:64px; z-index:50;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 16px; border-radius:22px;
+      background:linear-gradient(180deg, rgba(252, 0, 0, 0.068), rgba(255, 0, 0, 0.041));
+      backdrop-filter: blur(10px);
+      border:1px solid var(--glass-stroke);
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px}
+    .brand img{height:36px;width:auto;display:block}
+    .brand span{font-family:Montserrat,Inter,sans-serif}
+    .nav ul{display:flex;list-style:none;gap:22px;margin:0;padding:0;align-items:center}
+    .nav a{color:var(--fg);text-decoration:none;font-weight:600;opacity:.9}
+    .nav a:hover{opacity:1}
+    .login{
+      padding:10px 16px;border-radius:16px;border:1px solid var(--glass-stroke);
+      background:linear-gradient(180deg, rgba(56,189,248,.12), rgba(96,165,250,.12));
+      cursor:pointer; font-weight:700;
+    }
+
+    /* ==== Hero ==== */
+    .hero{
+      position:relative; min-height:100vh; width:100%; display:grid; place-items:center;
+      isolation:isolate;
+    }
+    .bg{
+      position:absolute; inset:0; z-index:-2; overflow:hidden;
+      background:#05070c url('./assets/bg.jpg') center/cover no-repeat fixed;
+    }
+    .bg:after{ /* blue haze overlay */
+      content:""; position:absolute; inset:0; background:radial-gradient(60% 80% at 50% 60%, rgba(56,189,248,.15), transparent 60%),
+        linear-gradient(180deg, rgba(5,8,15,.2), rgba(5,8,15,.75) 70%);
+    }
+    .scanlines{position:absolute;inset:0;z-index:-1;opacity:.12;background:repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0, rgba(255,255,255,.08) 1px, transparent 2px)}
+
+    .hero-inner{ text-align:center; padding-inline:24px; }
+    .eyebrow{ font-weight:700; letter-spacing:.35em; text-transform:uppercase; color:var(--muted); }
+    .title{
+      margin:.2em 0 .1em; line-height:1; font-size: clamp(44px, 7vw, 90px);
+      font-family:Montserrat,Inter,sans-serif; font-weight:800;
+      text-shadow: 0 10px 40px rgba(0,0,0,.65);
+    }
+    .title .v4{ color:var(--accent); text-shadow:0 0 28px rgba(56,189,248,.55); }
+    .subtitle{ font-size: clamp(18px, 2.6vw, 36px); letter-spacing:.15em; color:#d9e6ff; opacity:.95 }
+
+    .cta-row{margin-top:28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+    .btn{
+      padding:12px 18px; border-radius:16px; font-weight:700; border:1px solid var(--glass-stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255, 0, 0, 0.06));
+      backdrop-filter: blur(6px); text-decoration:none; color:var(--fg);
+    }
+    .btn.accent{ background:linear-gradient(180deg, rgba(56,189,248,.25), rgba(96,165,250,.25)); box-shadow:0 8px 30px rgba(56,189,248,.35) }
+
+    /* scroll hint */
+    .scroll-hint{position:absolute; bottom:22px; left:50%; transform:translateX(-50%); font-size:14px; color:var(--muted); display:flex; align-items:center; gap:8px}
+    .arrow{width:9px; height:9px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg)}
+
+    /* ==== Sections (optional placeholders) ==== */
+    section{padding:72px 20px; max-width:1100px; margin:0 auto}
+    .cards{ display:grid; grid-template-columns:repeat( auto-fit, minmax(240px, 1fr) ); gap:18px }
+    .card{ padding:18px; border-radius:18px; background:var(--glass); border:1px solid var(--glass-stroke) }
+
+    /* responsive tweaks */
+    @media (max-width:720px){ .nav{inset:10px} .brand span{display:none} }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="brand">
+      <!-- Postavi svoj logo u ./assets/logo.png -->
+      <img src="./assets/logo.png" alt="Redgate logo" onerror="this.style.display='none'" />
+      <span>Redgate</span>
+    </div>
+    <ul>
+      <li><a href="#image-gallery">Image-Gallery</a></li>
+      <li><a href="#rules">Staff-Team</a></li>
+      <li><a href="#whitelist">Whitelist</a></li>
+      <li><a href="#community">RGTCommunity</a></li>
+      <li><a class="login" href="/login">RLogin</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO / LANDING -->
+  <main class="hero" id="home">
+    <div class="bg"></div>
+    <div class="scanlines"></div>
+
+    <div class="hero-inner">
+      <div class="eyebrow">ROLEPLAY</div>
+      <h1 class="title">Redgate <span class="v4">v0.1</span></h1>
+      <div class="subtitle">ROLEPLAY SERVER</div>
+      <div class="cta-row">
+        <a class="btn accent" href="#whitelist">Pridruži se (Whitelist)</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">povuci gore <span class="arrow"></span></div>
+  </main>
+
+  <!-- SECTIONS (placeholderi – ukloni ako ne trebaju) -->
+  <section id="rules">
+    <h2>Staff-Team</h2>
+    <div class="cards">
+      <div class="card">VLASNIK: Maki</div>
+      <div class="card">VLASNIK: Dinko</div>
+      <div class="card">SuVlasnik: Fexy</div>
+    </div>
+
+  <section id="whitelist">
+    <h2>Whitelist</h2>
+    <div class="card">Whitelist role preuzimate na nasem discord serveru u kanalu za role. [discord.gg/redgate]</div>
+  </section>
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redgate</title>
+  <style>
+    body {
+      background-color: #0b111a;
+      color: #ddd;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    /* Stil za header meni */
+    nav {
+      background: linear-gradient(90deg, #3a0f2d, #1a1a2f);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #2a2a3f;
+    }
+  
+    /* Sekcija Slike */
+    #image-gallery {
+      max-width: 1130px;
+      margin: 40px auto;
+      padding: 10px 20px;
+    }
+    #image-gallery h2 {
+      margin-left: 10px; /* da se ne zalepi levo */
+      margin-bottom: 15px;
+    }
+    .image-gallery {
+      display: flex;
+      justify-content: center; /* centriranje slika */
+      gap: 10px;  
+      flex-wrap: wrap;
+    }
+    .image-gallery img {
+      width: 300px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #ff000067;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .image-gallery img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+  </head>
+  <body>
+  
+  <!-- Ostatak sajta... -->
+  
+  <section id="image-gallery">
+    <h2>Slike</h2>
+    <div class="image-gallery">
+      <!-- Ovde stavi slike, na primer sa foldera "images" -->
+      <img src="images/redgate.png" alt="Slika 1" />
+      <img src="images/redgate2.png" alt="Slika 2" />
+      <img src="images/redgate.png" alt="Slika 3" />
+    </div>
+  </section>
+  
+  <!-- Dalje ostale sekcije -->
+  
+  </body>
+  </html>
+
+  <section id="community">
+    <h2>Zajednica</h2>
+    <div class="card">Linkovi: Uskoro svi linkovi nase zajednice</div>
+  </section>
+
+  <footer style="text-align:center; padding:60px 20px; color:var(--muted)">
+    © <span id="y"></span> Redgate Roleplay — Sva prava zadržana.
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <title>Roleplay Server</title>
+  <style>
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 25px;
+      border-radius: 8px;
+      background: #2c3e50;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease; /* glatka animacija */
+    }
+
+    .btn:hover {
+      transform: translateY(-6px); /* podizanje */
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.4); /* senka */
+    }
+
+    /* Ako želiš različite boje */
+    .btn-whitelist {
+      background: #1a73e8;
+    }
+
+    .btn-discord {
+      background: #5865F2;
+    }
+  </style>
